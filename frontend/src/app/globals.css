@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html[dir="rtl"] body {
+    font-family: "Cairo", "Tajawal", system-ui, -apple-system, sans-serif;
+  }
+  html[dir="ltr"] body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Print Engine: A4, 80mm Thermal POS, and 50x25mm Barcode Labels */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-area-a4 {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 12mm;
+    margin: 0 auto;
+    box-shadow: none !important;
+  }
+
+  .print-area-80mm {
+    width: 80mm;
+    padding: 3mm;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.3;
+    box-shadow: none !important;
+  }
+
+  .print-area-barcode {
+    width: 50mm;
+    height: 25mm;
+    padding: 1.5mm;
+    margin: 0;
+    box-shadow: none !important;
+  }
+}
